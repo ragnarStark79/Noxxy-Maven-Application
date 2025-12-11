@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Noxxy</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons (Premium Icon Set) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i class="ph ph-lightning-fill"></i>
+                </div>
+                <div class="logo-text">NOXXY</div>
+                <button class="sidebar-close md-hidden" id="sidebarClose"
+                    style="margin-left: auto; background: none; border: none; cursor: pointer;">
+                    <i class="ph ph-x" style="font-size: 1.5rem;"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title"
+                        style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; padding-left: 1rem; letter-spacing: 1px;">
+                        OVERVIEW</div>
+                    <a href="#" class="nav-item active" data-view="all">
+                        <i class="ph ph-squares-four" style="font-size: 1.2rem;"></i>
+                        <span>All Notes</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="reminders">
+                        <i class="ph ph-bell" style="font-size: 1.2rem;"></i>
+                        <span>Reminders</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="starred">
+                        <i class="ph ph-star" style="font-size: 1.2rem;"></i>
+                        <span>Favorites</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="archived">
+                        <i class="ph ph-archive-box" style="font-size: 1.2rem;"></i>
+                        <span>Archive</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="trash">
+                        <i class="ph ph-trash" style="font-size: 1.2rem;"></i>
+                        <span>Trash</span>
+                    </a>
+                </div>
+
+                <div class="nav-section" style="margin-top: 2rem;">
+                    <div class="nav-section-title"
+                        style="display: flex; justify-content: space-between; align-items: center; padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px;">
+                        <span>FOLDERS</span>
+                        <button id="addFolderBtn"
+                            style="background: none; border: none; cursor: pointer; color: var(--primary); transition: 0.2s;">
+                            <i class="ph ph-plus-circle" style="font-size: 1.2rem;"></i>
+                        </button>
+                    </div>
+                    <div id="foldersList" style="margin-top: 0.5rem;"></div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer" style="margin-top: auto;">
+                <button id="logoutBtn" class="nav-item"
+                    style="width: 100%; border: none; cursor: pointer; color: var(--text-secondary);">
+                    <i class="ph ph-sign-out" style="font-size: 1.2rem;"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Sidebar Overlay for Mobile -->
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Glass Topbar -->
+            <header class="topbar">
+                <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
+                    <button class="hamburger-btn" id="siderbarToggle"
+                        style="background: none; border: none; font-size: 1.5rem; cursor: pointer; display: none;">
+                        <i class="ph ph-list"></i>
+                    </button>
+
+                    <div class="search-container">
+                        <i class="ph ph-magnifying-glass search-icon"></i>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search notes...">
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+                        <i class="ph ph-sun sun-icon hidden"></i>
+                        <i class="ph ph-moon moon-icon"></i>
+                    </button>
+
+                    <button id="addNoteBtn" class="btn-primary"
+                        style="display: flex; align-items: center; gap: 0.5rem; white-space: nowrap;">
+                        <i class="ph ph-plus-bold"></i>
+                        <span class="desktop-only-text">New Note</span>
+                    </button>
+
+                    <div class="user-avatar" id="userAvatar"
+                        style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-left: 0.5rem; cursor: pointer;">
+                        U
+                    </div>
+                </div>
+            </header>
+
+            <!-- Notes Container -->
+            <div class="notes-wrapper">
+                <div class="notes-header" style="margin-bottom: 2rem;">
+                    <h1 class="notes-title" id="viewTitle"
+                        style="font-size: 2.5rem; font-weight: 800; letter-spacing: -1px; background: linear-gradient(to right, var(--text-primary), var(--text-secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        All Notes</h1>
+                </div>
+
+                <div class="notes-grid" id="notesGrid">
+                    <!-- Notes loaded via JS -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Note Modal (Glassmorphism) -->
+    <div id="noteModal" class="modal-overlay">
+        <div class="modal">
+            <div class="modal-header"
+                style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                <h2 class="modal-title" id="modalTitle" style="font-size: 1.5rem; font-weight: 700;">New Note</h2>
+                <button class="btn-close" id="closeNoteModal" style="background: none; border: none; cursor: pointer;">
+                    <i class="ph ph-x" style="font-size: 1.5rem;"></i>
+                </button>
+            </div>
+            <form id="noteForm">
+                <input type="hidden" id="noteId">
+                <div style="margin-bottom: 1.5rem;">
+                    <input type="text" id="noteTitle" class="form-input" placeholder="Title"
+                        style="width: 100%; font-size: 1.2rem; font-weight: 600; border: none; border-bottom: 1px solid var(--glass-border); border-radius: 0; background: transparent; padding-left: 0;"
+                        required>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <textarea id="noteContent" class="form-input" rows="8" placeholder="Start typing..."
+                        style="width: 100%; border: none; background: transparent; padding: 0; resize: none; font-size: 1rem; line-height: 1.6;"></textarea>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div>
+                        <label
+                            style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">FOLDER</label>
+                        <select id="noteFolder" class="form-input" style="width: 100%;">
+                            <option value="">No Folder</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label
+                            style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">REMINDER</label>
+                        <input type="datetime-local" id="noteReminder" class="form-input" style="width: 100%;">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn-secondary" id="cancelNote">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Folder Modal -->
+    <div id="folderModal" class="modal-overlay">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header" style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"><i
+                        class="ph ph-folder-plus"></i></div>
+                <h3 style="font-size: 1.5rem; font-weight: 700;">New Folder</h3>
+            </div>
+            <form id="folderForm">
+                <div style="margin-bottom: 2rem;">
+                    <input type="text" id="folderNameInput" class="form-input" placeholder="Enter folder name..."
+                        required style="width: 100%; text-align: center; font-size: 1.1rem;">
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: center;">
+                    <button type="button" class="btn-secondary" id="cancelFolder">Cancel</button>
+                    <button type="submit" class="btn-primary">Create Folder</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal-overlay alert-modal">
+        <div class="modal" style="max-width: 400px; text-align: center; padding: 2.5rem;">
+            <div id="alertIcon" class="alert-icon" style="font-size: 3rem; margin-bottom: 1rem;"></div>
+            <h3 id="alertTitle" style="font-size: 1.5rem; margin-bottom: 0.5rem;">Title</h3>
+            <p id="alertMessage" style="color: var(--text-secondary); margin-bottom: 2rem;">Message</p>
+            <div class="alert-buttons" id="alertButtons" style="display: flex; justify-content: center; gap: 1rem;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/dashboard.js"></script>
+    <style>
+        @media (max-width: 768px) {
+            .md-hidden {
+                display: block !important;
+            }
+
+            .hamburger-btn {
+                display: block !important;
+            }
+
+            .desktop-only-text {
+                display: none;
+            }
+        }
+
+        .md-hidden {
+            display: none;
+        }
+    </style>
+</body>
+
+</html>

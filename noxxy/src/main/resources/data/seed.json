@@ -1,0 +1,65 @@
+{
+    "users": [
+        {
+            "username": "demo",
+            "email": "demo@noxxy.com",
+            "password": "demo123"
+        },
+        {
+            "username": "alice",
+            "email": "alice@example.com",
+            "password": "alice123"
+        }
+    ],
+    "folders": [
+        {
+            "name": "Work",
+            "username": "demo"
+        },
+        {
+            "name": "Personal",
+            "username": "demo"
+        },
+        {
+            "name": "Ideas",
+            "username": "alice"
+        }
+    ],
+    "notes": [
+        {
+            "title": "Welcome to Noxxy",
+            "content": "This is your first note! Noxxy helps you organize your thoughts with folders, favorites, reminders, and more.",
+            "username": "demo",
+            "folder": "Personal",
+            "isFavorite": true
+        },
+        {
+            "title": "Project Planning",
+            "content": "Q1 goals:\n- Launch new feature\n- Improve performance\n- Increase test coverage",
+            "username": "demo",
+            "folder": "Work",
+            "isFavorite": false
+        },
+        {
+            "title": "Meeting Notes - Jan 15",
+            "content": "Discussed product roadmap and priorities for the next quarter.",
+            "username": "demo",
+            "folder": "Work",
+            "isFavorite": false
+        },
+        {
+            "title": "Shopping List",
+            "content": "- Milk\n- Eggs\n- Bread\n- Coffee",
+            "username": "demo",
+            "folder": "Personal",
+            "isFavorite": false
+        },
+        {
+            "title": "Book Recommendations",
+            "content": "1. The Pragmatic Programmer\n2. Clean Code\n3. Designing Data-Intensive Applications",
+            "username": "alice",
+            "folder": "Ideas",
+            "isFavorite": true
+        }
+    ]
+}

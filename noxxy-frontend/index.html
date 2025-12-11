@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noxxy - Intelligent Notes</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+</head>
+
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+
+    <div class="auth-wrapper" style="background: transparent;">
+        <div class="auth-container"
+            style="background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.3); box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+            <!-- Left Side: Form Section -->
+            <div class="auth-form-section">
+                <div class="auth-brand">
+                    <div style="display: flex; align-items: center; gap: 0.8rem;">
+                        <div class="logo-icon">
+                            <i class="ph ph-lightning-fill"></i>
+                        </div>
+                        <div class="logo-text">NOXXY</div>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h1 class="auth-title">Welcome back</h1>
+                    <p class="auth-subtitle">Enter your details to sign in.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input type="text" id="loginUsername" class="form-input" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block" style="width: 100%; margin-top: 1rem;">
+                        <span class="btn-text">Sign in</span>
+                        <div class="loading-spinner hidden"></div>
+                    </button>
+
+                    <div class="form-footer">
+                        <p>New here? <a href="#" id="showRegister">Create an account</a></p>
+                    </div>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form hidden">
+                    <h1 class="auth-title">Create account</h1>
+                    <p class="auth-subtitle">Start your productivity journey.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" id="registerUsername" class="form-input" placeholder="e.g. John Doe"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="registerEmail" class="form-input" placeholder="name@example.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input type="password" id="registerPassword" class="form-input" placeholder="Create password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-block" style="width: 100%; margin-top: 1rem;">
+                        <span class="btn-text">Create account</span>
+                        <div class="loading-spinner hidden"></div>
+                    </button>
+
+                    <div class="form-footer">
+                        <p>Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Right Side: Visual Section -->
+            <div class="auth-image-section">
+                <div class="auth-image-content">
+                    <div
+                        style="background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(10px); padding: 3rem; border-radius: 2rem; border: 1px solid rgba(255, 255, 255, 0.2);">
+                        <i class="ph ph-rocket-launch"
+                            style="font-size: 4rem; margin-bottom: 1.5rem; color: white;"></i>
+                        <h2 style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">Elevate Your Workflow</h2>
+                        <p style="font-size: 1.1rem; opacity: 0.9; line-height: 1.6;">Organize thoughts, manage tasks,
+                            and achieve clarity with Noxxy's intelligent workspace.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alert Modal -->
+    <div id="alertModal" class="modal-overlay alert-modal">
+        <div class="modal" style="max-width: 400px; text-align: center; padding: 2.5rem;">
+            <div id="alertIcon" class="alert-icon" style="font-size: 3rem; margin-bottom: 1rem;"></div>
+            <h3 id="alertTitle" class="modal-title" style="margin-bottom: 0.5rem; text-align: center;"></h3>
+            <p id="alertMessage" class="alert-message"></p>
+            <div class="alert-buttons" style="display: flex; justify-content: center;">
+                <button id="alertCloseBtn" class="btn-primary">Okay</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <style>
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</body>
+
+</html>

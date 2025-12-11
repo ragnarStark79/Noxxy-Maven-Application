@@ -1,0 +1,81 @@
+spring:
+  application:
+    name: noxxy
+  
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/noxxy}
+      auto-index-creation: true
+  
+  # Jackson configuration for JSON
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+server:
+  port: ${SERVER_PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:noxxy-super-secret-key-change-this-in-production-minimum-256-bits}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 hours
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.example.noxxy: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.data.mongodb: DEBUG
+
+# Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+---
+# Development Profile
+spring:
+  config:
+    activate:
+      on-profile: dev
+  
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/noxxy-dev}
+
+logging:
+  level:
+    com.example.noxxy: DEBUG
+
+---
+# Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+  
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/noxxy-test
+
+---
+# Production Profile
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+logging:
+  level:
+    root: WARN
+    com.example.noxxy: INFO
+    org.springframework.security: WARN
+    org.springframework.data.mongodb: WARN

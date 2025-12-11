@@ -1,0 +1,16 @@
+spring:
+  data:
+    mongodb:
+      # Flapdoodle embedded MongoDB will automatically start
+      # No URI needed for embedded MongoDB
+      
+logging:
+  level:
+    root: WARN
+    com.example.noxxy: DEBUG
+    org.springframework.security: WARN
+    de.flapdoodle.embed.mongo: WARN
+
+jwt:
+  secret: test-secret-key-for-testing-purposes-minimum-256-bits-required-for-hmac-sha256
+  expiration-ms: 3600000 # 1 hour for tests

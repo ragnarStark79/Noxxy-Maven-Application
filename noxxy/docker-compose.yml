@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:7.0
+    container_name: noxxy-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: noxxy
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - noxxy-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/noxxy --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+  # Noxxy Application
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: noxxy-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/noxxy
+      JWT_SECRET: ${JWT_SECRET:-noxxy-super-secret-key-for-development-change-this-in-production}
+      JWT_EXPIRATION_MS: ${JWT_EXPIRATION_MS:-86400000}
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - noxxy-network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  noxxy-network:
+    driver: bridge
