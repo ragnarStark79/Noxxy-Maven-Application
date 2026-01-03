@@ -24,4 +24,8 @@ public class UpdateNoteRequest {
     private String folderId;
 
     private LocalDateTime reminderAt;
+
+    private Boolean aiPanelOpen;
+
+    private com.example.noxxy.model.AiData aiData;
 }

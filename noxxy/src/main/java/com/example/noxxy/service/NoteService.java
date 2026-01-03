@@ -119,7 +119,13 @@ public class NoteService {
         if (request.getTitle() != null) {
             note.setTitle(request.getTitle());
         }
-        if (request.getContent() != null) {
+        // Check if content changed
+        if (request.getContent() != null && !request.getContent().equals(note.getContent())) {
+            note.setContent(request.getContent());
+            if (note.getAiData() != null) {
+                note.getAiData().setStale(true);
+            }
+        } else if (request.getContent() != null) {
             note.setContent(request.getContent());
         }
         if (request.getFolderId() != null) {
@@ -127,6 +133,12 @@ public class NoteService {
         }
         if (request.getReminderAt() != null) {
             note.setReminderAt(request.getReminderAt());
+        }
+        if (request.getAiPanelOpen() != null) {
+            note.setAiPanelOpen(request.getAiPanelOpen());
+        }
+        if (request.getAiData() != null) {
+            note.setAiData(request.getAiData());
         }
 
         note.setUpdatedAt(LocalDateTime.now());
@@ -264,6 +276,8 @@ public class NoteService {
                 .isArchived(note.getIsArchived())
                 .deletedAt(note.getDeletedAt())
                 .reminderAt(note.getReminderAt())
+                .aiData(note.getAiData())
+                .aiPanelOpen(note.getAiPanelOpen())
                 .build();
     }
 }

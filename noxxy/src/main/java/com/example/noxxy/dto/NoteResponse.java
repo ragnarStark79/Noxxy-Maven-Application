@@ -27,4 +27,6 @@ public class NoteResponse {
     private Boolean isArchived;
     private LocalDateTime deletedAt;
     private LocalDateTime reminderAt;
+    private com.example.noxxy.model.AiData aiData;
+    private Boolean aiPanelOpen;
 }

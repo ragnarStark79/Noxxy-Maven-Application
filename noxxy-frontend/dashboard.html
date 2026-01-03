@@ -9,6 +9,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
 
+    <link rel="icon" type="image/svg+xml" href="assets/images/noxxy.svg">
+
     <!-- Phosphor Icons (Premium Icon Set) -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
@@ -27,10 +29,10 @@
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-icon">
-                    <i class="ph ph-lightning-fill"></i>
+                    <img src="assets/images/noxxy.svg" alt="Noxxy Logo" style="width: 28px; height: 28px;">
                 </div>
                 <div class="logo-text">NOXXY</div>
-                <button class="sidebar-close md-hidden" id="sidebarClose"
+                <button class="sidebar-close md-hidden" id="sidebarClose" aria-label="Close Sidebar"
                     style="margin-left: auto; background: none; border: none; cursor: pointer;">
                     <i class="ph ph-x" style="font-size: 1.5rem;"></i>
                 </button>
@@ -41,23 +43,23 @@
                     <div class="nav-section-title"
                         style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.5rem; padding-left: 1rem; letter-spacing: 1px;">
                         OVERVIEW</div>
-                    <a href="#" class="nav-item active" data-view="all">
+                    <a href="#" class="nav-item active" data-view="all" aria-label="All Notes">
                         <i class="ph ph-squares-four" style="font-size: 1.2rem;"></i>
                         <span>All Notes</span>
                     </a>
-                    <a href="#" class="nav-item" data-view="reminders">
+                    <a href="#" class="nav-item" data-view="reminders" aria-label="Reminders">
                         <i class="ph ph-bell" style="font-size: 1.2rem;"></i>
                         <span>Reminders</span>
                     </a>
-                    <a href="#" class="nav-item" data-view="starred">
+                    <a href="#" class="nav-item" data-view="starred" aria-label="Favorites">
                         <i class="ph ph-star" style="font-size: 1.2rem;"></i>
                         <span>Favorites</span>
                     </a>
-                    <a href="#" class="nav-item" data-view="archived">
+                    <a href="#" class="nav-item" data-view="archived" aria-label="Archive">
                         <i class="ph ph-archive-box" style="font-size: 1.2rem;"></i>
                         <span>Archive</span>
                     </a>
-                    <a href="#" class="nav-item" data-view="trash">
+                    <a href="#" class="nav-item" data-view="trash" aria-label="Trash">
                         <i class="ph ph-trash" style="font-size: 1.2rem;"></i>
                         <span>Trash</span>
                     </a>
@@ -67,7 +69,7 @@
                     <div class="nav-section-title"
                         style="display: flex; justify-content: space-between; align-items: center; padding: 0 1rem; color: var(--text-muted); font-size: 0.75rem; letter-spacing: 1px;">
                         <span>FOLDERS</span>
-                        <button id="addFolderBtn"
+                        <button id="addFolderBtn" aria-label="Add Folder"
                             style="background: none; border: none; cursor: pointer; color: var(--primary); transition: 0.2s;">
                             <i class="ph ph-plus-circle" style="font-size: 1.2rem;"></i>
                         </button>
@@ -77,7 +79,27 @@
             </nav>
 
             <div class="sidebar-footer" style="margin-top: auto;">
-                <button id="logoutBtn" class="nav-item"
+                <!-- AI Settings Panel -->
+                <div id="aiSettingsPanel"
+                    style="margin-bottom: 1rem; padding: 1rem; background: rgba(125,125,125,0.05); border-radius: var(--radius-md); border: 1px solid var(--glass-border);">
+                    <div
+                        style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <i class="ph ph-sparkle" style="color: var(--primary); font-size: 1.1rem;"></i>
+                            <span style="font-weight: 600; font-size: 0.9rem;">AI Features</span>
+                        </div>
+                        <label class="ai-toggle" style="cursor: pointer;" aria-label="Toggle AI Features">
+                            <input type="checkbox" id="aiOptInToggle" onchange="toggleAiOptIn(this.checked)"
+                                style="display: none;" aria-label="Enable AI Features">
+                            <div class="toggle-slider"></div>
+                        </label>
+                    </div>
+                    <div id="aiUsageMeter" style="font-size: 0.75rem; color: var(--text-muted);">
+                        <!-- Usage stats will be inserted here -->
+                    </div>
+                </div>
+
+                <button id="logoutBtn" class="nav-item" aria-label="Sign Out"
                     style="width: 100%; border: none; cursor: pointer; color: var(--text-secondary);">
                     <i class="ph ph-sign-out" style="font-size: 1.2rem;"></i>
                     <span>Sign Out</span>
@@ -93,30 +115,31 @@
             <!-- Glass Topbar -->
             <header class="topbar">
                 <div style="display: flex; align-items: center; gap: 1rem; width: 100%;">
-                    <button class="hamburger-btn" id="siderbarToggle"
+                    <button class="hamburger-btn" id="siderbarToggle" aria-label="Toggle Sidebar"
                         style="background: none; border: none; font-size: 1.5rem; cursor: pointer; display: none;">
                         <i class="ph ph-list"></i>
                     </button>
 
                     <div class="search-container">
                         <i class="ph ph-magnifying-glass search-icon"></i>
-                        <input type="text" id="searchInput" class="search-input" placeholder="Search notes...">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search notes..."
+                            aria-label="Search notes">
                     </div>
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 1rem;">
-                    <button id="themeToggle" class="icon-btn" title="Toggle Theme">
+                    <button id="themeToggle" class="icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
                         <i class="ph ph-sun sun-icon hidden"></i>
                         <i class="ph ph-moon moon-icon"></i>
                     </button>
 
-                    <button id="addNoteBtn" class="btn-primary"
+                    <button id="addNoteBtn" class="btn-primary" aria-label="Create New Note"
                         style="display: flex; align-items: center; gap: 0.5rem; white-space: nowrap;">
                         <i class="ph ph-plus-bold"></i>
                         <span class="desktop-only-text">New Note</span>
                     </button>
 
-                    <div class="user-avatar" id="userAvatar"
+                    <div class="user-avatar" id="userAvatar" aria-label="User Avatar"
                         style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; margin-left: 0.5rem; cursor: pointer;">
                         U
                     </div>
@@ -144,32 +167,76 @@
             <div class="modal-header"
                 style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
                 <h2 class="modal-title" id="modalTitle" style="font-size: 1.5rem; font-weight: 700;">New Note</h2>
-                <button class="btn-close" id="closeNoteModal" style="background: none; border: none; cursor: pointer;">
+                <button class="btn-close" id="closeNoteModal" style="background: none; border: none; cursor: pointer;"
+                    aria-label="Close Modal">
                     <i class="ph ph-x" style="font-size: 1.5rem;"></i>
                 </button>
             </div>
             <form id="noteForm">
                 <input type="hidden" id="noteId">
                 <div style="margin-bottom: 1.5rem;">
+                    <label for="noteTitle" class="sr-only"
+                        style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Title</label>
                     <input type="text" id="noteTitle" class="form-input" placeholder="Title"
                         style="width: 100%; font-size: 1.2rem; font-weight: 600; border: none; border-bottom: 1px solid var(--glass-border); border-radius: 0; background: transparent; padding-left: 0;"
                         required>
                 </div>
-                <div style="margin-bottom: 1.5rem;">
+                <div style="margin-bottom: 2rem;">
+                    <label for="noteContent" class="sr-only"
+                        style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0;">Content</label>
                     <textarea id="noteContent" class="form-input" rows="8" placeholder="Start typing..."
                         style="width: 100%; border: none; background: transparent; padding: 0; resize: none; font-size: 1rem; line-height: 1.6;"></textarea>
+
+                    <!-- AI Magic Tools Container -->
+                    <div id="aiMagicTools" class="ai-magic-tools">
+                        <div class="ai-tools-header">
+                            <div><i class="ph ph-sparkle-fill"></i> AI Magic Tools</div>
+                            <div style="font-size: 0.8rem; font-weight: 400; opacity: 0.7;">Powered by Gemini 2.5 Flash
+                            </div>
+                        </div>
+                        <div class="ai-tools-grid">
+                            <button type="button" class="ai-tool-btn btn-summary"
+                                onclick="triggerAiAction('summarize')">
+                                <i class="ph ph-file-text"></i> Summary
+                            </button>
+                            <button type="button" class="ai-tool-btn btn-bullets" onclick="triggerAiAction('bullets')">
+                                <i class="ph ph-list-bullets"></i> Key Points
+                            </button>
+                            <button type="button" class="ai-tool-btn btn-explain" onclick="triggerAiAction('eli5')">
+                                <i class="ph ph-student"></i> Explain
+                            </button>
+                            <button type="button" class="ai-tool-btn btn-grammar" onclick="triggerAiAction('grammar')">
+                                <i class="ph ph-check-circle"></i> Grammar
+                            </button>
+                            <button type="button" class="ai-tool-btn btn-translate"
+                                onclick="triggerAiAction('translate')">
+                                <i class="ph ph-translate"></i> Translate
+                            </button>
+                        </div>
+                        <div id="aiResultsArea" class="ai-results-area">
+                            <!-- Results will appear here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Appended AI Content Container -->
+                <div id="aiAppendedContent" class="ai-appended-container" style="display: none;">
+                    <div class="ai-appended-header">
+                        <i class="ph ph-sparkle"></i> AI Enhancements
+                    </div>
+                    <!-- Appended blocks go here -->
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
                     <div>
-                        <label
+                        <label for="noteFolder"
                             style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">FOLDER</label>
                         <select id="noteFolder" class="form-input" style="width: 100%;">
                             <option value="">No Folder</option>
                         </select>
                     </div>
                     <div>
-                        <label
+                        <label for="noteReminder"
                             style="display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">REMINDER</label>
                         <input type="datetime-local" id="noteReminder" class="form-input" style="width: 100%;">
                     </div>

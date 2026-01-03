@@ -33,4 +33,16 @@ public class User {
     private String passwordHash;
 
     private LocalDateTime createdAt;
+
+    /**
+     * Whether user has opted in to AI features (default: false)
+     */
+    @Builder.Default
+    private Boolean aiOptIn = false;
+
+    /**
+     * Whether user consents to sending PII to AI service (default: false)
+     */
+    @Builder.Default
+    private Boolean aiPiiConsent = false;
 }

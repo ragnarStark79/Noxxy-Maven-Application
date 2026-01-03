@@ -46,7 +46,9 @@ public class SecurityConfig {
                                 "/swagger-ui/**",
                                 "/v3/api-docs/**",
                                 "/swagger-ui.html",
-                                "/api-docs/**")
+                                "/api-docs/**",
+                                "/actuator/**",
+                                "/error")
                         .permitAll()
                         // All other endpoints require authentication
                         .anyRequest().authenticated())
@@ -62,7 +64,11 @@ public class SecurityConfig {
     public org.springframework.web.cors.CorsConfigurationSource corsConfigurationSource() {
         org.springframework.web.cors.CorsConfiguration configuration = new org.springframework.web.cors.CorsConfiguration();
         configuration.setAllowedOrigins(
-                java.util.List.of("http://localhost:3000", "http://127.0.0.1:3000", "http://[::]:3000"));
+                java.util.List.of(
+                        "http://localhost:3000", "http://localhost:3001",
+                        "http://127.0.0.1:3000", "http://127.0.0.1:3001",
+                        "http://[::]:3000", "http://[::]:3001",
+                        "http://[::1]:3000", "http://[::1]:3001"));
         configuration.setAllowedMethods(java.util.Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(java.util.List.of("*"));
         configuration.setAllowCredentials(true);

@@ -40,6 +40,20 @@ springdoc:
     path: /swagger-ui.html
     enabled: true
 
+# AI Configuration (Gemini)
+ai:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}
+    api-url: ${GEMINI_API_URL:https://generativelanguage.googleapis.com/v1}
+    model: ${GEMINI_MODEL:gemini-2.0-flash-exp}
+  quota:
+    daily-calls: ${AI_DAILY_QUOTA_CALLS:25}
+    daily-tokens: ${AI_DAILY_QUOTA_TOKENS:20000}
+  cache:
+    ttl-hours: ${AI_CACHE_TTL_HOURS:24}
+  fallback:
+    enabled: ${AI_FALLBACK_ENABLED:true}
+
 ---
 # Development Profile
 spring:

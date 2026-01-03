@@ -65,4 +65,15 @@ public class Note {
      */
     @Indexed
     private LocalDateTime reminderAt;
+
+    /**
+     * AI-generated content and metadata.
+     */
+    private AiData aiData;
+
+    /**
+     * UI state: whether the AI panel is open for this note.
+     */
+    @Builder.Default
+    private Boolean aiPanelOpen = false;
 }
